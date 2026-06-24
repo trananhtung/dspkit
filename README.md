@@ -1,15 +1,15 @@
 # dspkit
 
 <!-- ALL-CONTRIBUTORS-BADGE:START --><!-- ALL-CONTRIBUTORS-BADGE:END -->
-[![npm version](https://img.shields.io/npm/v/dspkit.svg)](https://www.npmjs.com/package/dspkit)
-[![npm downloads](https://img.shields.io/npm/dm/dspkit.svg)](https://www.npmjs.com/package/dspkit)
+[![npm version](https://img.shields.io/npm/v/@billdaddy/dspkit.svg)](https://www.npmjs.com/package/@billdaddy/dspkit)
+[![npm downloads](https://img.shields.io/npm/dm/@billdaddy/dspkit.svg)](https://www.npmjs.com/package/@billdaddy/dspkit)
 [![CI](https://img.shields.io/github/actions/workflow/status/trananhtung/dspkit/ci.yml?branch=main)](https://github.com/trananhtung/dspkit/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 **Zero-dependency digital signal processing: FFT/IFFT, spectrum analysis, FIR filter design, window functions, and signal utilities — TypeScript-first npm equivalent of Python's `scipy.signal`, Go's `gonum/dsp`, Java's `JTransforms`.**
 
 ```ts
-import { fft, magnitudeSpectrum, dominantFrequency, generateSine, lowpassFilter, applyFilter } from "dspkit";
+import { fft, magnitudeSpectrum, dominantFrequency, generateSine, lowpassFilter, applyFilter } from "@billdaddy/dspkit";
 
 // Generate a 440 Hz sine wave at 44100 Hz sample rate
 const signal = generateSine(440, 1.0, 44100, 4096);
@@ -39,7 +39,7 @@ The only npm package attempting this space — `dsp.js` — was self-declared un
 ## Install
 
 ```bash
-npm install dspkit
+npm install @billdaddy/dspkit
 ```
 
 ## Usage
@@ -47,7 +47,7 @@ npm install dspkit
 ### FFT / IFFT
 
 ```ts
-import { fft, ifft, fftConvolve, nextPow2 } from "dspkit";
+import { fft, ifft, fftConvolve, nextPow2 } from "@billdaddy/dspkit";
 
 // Real-valued signal → complex spectrum (auto zero-pads to next power of 2)
 const spectrum = fft([1, 2, 3, 4, 5, 6, 7, 8]);
@@ -69,7 +69,7 @@ const result = fftConvolve([1, 2, 3], [4, 5, 6]); // → Float64Array([4, 13, 28
 ### Spectrum analysis
 
 ```ts
-import { fft, magnitude, powerSpectrum, phase, magnitudeSpectrum, dominantFrequency, rms, peak, crestFactor } from "dspkit";
+import { fft, magnitude, powerSpectrum, phase, magnitudeSpectrum, dominantFrequency, rms, peak, crestFactor } from "@billdaddy/dspkit";
 
 const c = fft(signal);
 
@@ -95,7 +95,7 @@ Reduce spectral leakage when your signal doesn't contain an integer number of cy
 ```ts
 import { hannWindow, hammingWindow, blackmanWindow, bartlettWindow,
          nuttallWindow, blackmanHarrisWindow, flatTopWindow, rectangularWindow,
-         applyWindow, coherentGain, getWindow } from "dspkit";
+         applyWindow, coherentGain, getWindow } from "@billdaddy/dspkit";
 
 const N = 1024;
 const w = hannWindow(N);     // → Float64Array of length N
@@ -121,7 +121,7 @@ getWindow("blackman", N);    // one of: rectangular|hann|hamming|blackman|bartle
 All cutoff frequencies are **normalized**: `cutoff = f_Hz / f_sample`. Valid range: (0, 0.5) where 0.5 = Nyquist.
 
 ```ts
-import { lowpassFilter, highpassFilter, bandpassFilter, bandstopFilter, applyFilter } from "dspkit";
+import { lowpassFilter, highpassFilter, bandpassFilter, bandstopFilter, applyFilter } from "@billdaddy/dspkit";
 
 const sampleRate = 44100;
 
@@ -145,7 +145,7 @@ const filtered = applyFilter(signal, lp);
 ### Direct convolution
 
 ```ts
-import { convolve } from "dspkit";
+import { convolve } from "@billdaddy/dspkit";
 
 convolve([1, 2, 3], [4, 5, 6]);
 // → Float64Array([4, 13, 28, 27, 18])  (length = 3 + 3 - 1 = 5)
@@ -154,7 +154,7 @@ convolve([1, 2, 3], [4, 5, 6]);
 ### Signal generation
 
 ```ts
-import { generateSine, generateCosine, generateSquare, generateNoise, linspace } from "dspkit";
+import { generateSine, generateCosine, generateSquare, generateNoise, linspace } from "@billdaddy/dspkit";
 
 const sr = 44100, n = 4096;
 
@@ -169,7 +169,7 @@ linspace(0, 1, 11); // [0, 0.1, 0.2, ..., 1.0]
 ### Signal utilities
 
 ```ts
-import { zeroPad, mean, removeDC, normalize, toDb, fromDb } from "dspkit";
+import { zeroPad, mean, removeDC, normalize, toDb, fromDb } from "@billdaddy/dspkit";
 
 zeroPad(signal, 512);    // extend with zeros to length 512
 mean(signal);            // arithmetic mean

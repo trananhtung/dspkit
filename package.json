@@ -1,5 +1,5 @@
 {
-  "name": "dspkit",
+  "name": "@billdaddy/dspkit",
   "version": "0.1.0",
   "description": "Zero-dependency digital signal processing: FFT/IFFT, spectrum analysis, FIR filter design (lowpass/highpass/bandpass/bandstop), window functions, signal utilities.",
   "type": "module",
@@ -13,7 +13,9 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
@@ -21,10 +23,27 @@
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [
-    "dsp", "fft", "ifft", "digital-signal-processing", "signal", "filter",
-    "lowpass", "highpass", "bandpass", "fir", "windowed-sinc", "window",
-    "hann", "hamming", "blackman", "spectrum", "magnitude", "frequency",
-    "audio", "typescript", "zero-dependency"
+    "dsp",
+    "fft",
+    "ifft",
+    "digital-signal-processing",
+    "signal",
+    "filter",
+    "lowpass",
+    "highpass",
+    "bandpass",
+    "fir",
+    "windowed-sinc",
+    "window",
+    "hann",
+    "hamming",
+    "blackman",
+    "spectrum",
+    "magnitude",
+    "frequency",
+    "audio",
+    "typescript",
+    "zero-dependency"
   ],
   "author": "trananhtung",
   "license": "MIT",
